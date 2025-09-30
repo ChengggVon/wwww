@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="google-signin-scope" content="profile email" />
+        <script
+            src="https://code.jquery.com/jquery-3.3.1.js"
+            integrity="sha256-2Kok7MbOyxpgUVvAk/HJ2jigOSYS2auK4Pfzbm7uH60="
+            crossorigin="anonymous"
+        ></script>
+        <title>登入頁面</title>
+        <link
+            rel="stylesheet"
+            href="{{ url_for('static', filename='css/login.css') }}"
+        />
+    </head>
+    <body>
+        <div class="login-container">
+            {% if isRegistered %}
+            <script>
+                alert("註冊成功，請登入！");
+            </script>
+            <flash message="註冊成功，請登入！" category="success"></flash>
+            {% endif %}
+            <h2>登入</h2>
+
+            <!-- 登入表單 -->
+            <form action="" method="POST">
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="電子郵件"
+                    required
+                />
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="密碼"
+                    required
+                />
+                <button type="submit" class="btn login-btn">登入</button>
+            </form>
+
+            <!-- Google 登入 -->
+            <script>
+                function handleCredentialResponse(response) {
+                    const id_token = response.credential;
+                    $.ajax({
+                        type: "POST",
+                        url: "/google_sign_in",
+                        data: JSON.stringify({ id_token }),
+                        contentType: "application/json",
+                        success: function () {
+                            window.location.href = "/";
+                        },
+                        error: function () {
+                            alert("Google 登入失敗，請重試");
+                            window.location.href = "/login";
+                        },
+                    });
+                }
+            </script>
+
+            <!-- 最新版 One Tap -->
+            <script
+                src="https://accounts.google.com/gsi/client"
+                async
+                defer
+            ></script>
+            <div
+                id="g_id_onload"
+                data-client_id="{{ google_oauth2_client_id }}"
+                data-context="signin"
+                data-callback="handleCredentialResponse"
+                data-auto_prompt="true"
+            ></div>
+            <div
+                class="g_id_signin google-btn btn"
+                data-type="standard"
+                data-shape="rectangular"
+                data-theme="outline"
+                data-text="sign_in_with"
+                data-size="large"
+                data-logo_alignment="left"
+            ></div>
+
+            <a href="" class="btn google-btn" style="display: none"
+                >以 Google 快速登入</a
+            >
+
+            <!-- 註冊連結 -->
+            <a href="/register" class="btn register-btn"
+                >還沒有帳號？點此註冊</a
+            >
+        </div>
+    </body>
+</html>

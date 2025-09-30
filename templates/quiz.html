@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>寵物推薦測驗</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/quiz.css') }}">
+  <link rel="stylesheet" href="/static/styles.css">
+  <style>
+    body { font-family: "Noto Sans TC", sans-serif; max-width: 700px; margin: auto; padding: 20px; }
+    .question-box { margin-bottom: 30px; }
+    .options label { display: block; margin: 10px 0; cursor: pointer; }
+    #nav-buttons { margin-top: 20px; }
+    button { padding: 8px 16px; margin-right: 10px; }
+    #result-box { display: none; margin-top: 30px; }
+    .animal-card { border: 1px solid #ccc; padding: 10px; margin-top: 10px; }
+    .animal-card img { width: 200px; height: auto; border-radius: 10px; }
+  </style>
+</head>
+<body>
+
+<h2>🐾 寵物推薦測驗</h2>
+<div id="quiz-box"></div>
+
+<div id="nav-buttons">
+  <button id="prevBtn">上一題</button>
+  <button id="nextBtn">下一題</button>
+  <button id="submitBtn" style="display:none;">看結果</button>
+</div>
+
+<!-- phần kết quả sau khi hoàn tất -->
+<div class="result-container" id="result-box" style="display: none;">
+    <h2 class="result-title">🎉 你的推薦寵物如下：</h2>
+    <div id="animal-info" class="result-card">
+      <!-- 內容將由 JS 動態加入 -->
+    </div>
+    <div class="back-button-wrapper">
+      <a href="/" class="back-button">🏠 回首頁</a>
+    </div>
+  </div>
+  
+<script>
+let questions = [];
+let answers = Array(10).fill(null);
+let currentQuestion = 0;
+
+// Tải dữ liệu câu hỏi
+fetch('/static/questions.json')
+  .then(res => res.json())
+  .then(data => {
+    questions = data;
+    showQuestion();
+  });
+
+function showQuestion() {
+  const box = document.getElementById("quiz-box");
+  box.innerHTML = "";
+  const q = questions[currentQuestion];
+  const div = document.createElement("div");
+  div.className = "question-box";
+  div.innerHTML = `<h3>第 ${currentQuestion + 1} 題：${q.question}</h3>`;
+
+  q.options.forEach((opt, idx) => {
+    const checked = (answers[currentQuestion] === idx) ? "checked" : "";
+    div.innerHTML += `
+      <label>
+        <input type="radio" name="option" value="${idx}" ${checked}>
+        ${String.fromCharCode(65 + idx)}. ${opt.text}
+      </label>
+    `;
+  });
+  box.appendChild(div);
+
+  document.getElementById("prevBtn").style.display = currentQuestion === 0 ? "none" : "inline-block";
+  document.getElementById("nextBtn").style.display = currentQuestion === questions.length - 1 ? "none" : "inline-block";
+  document.getElementById("submitBtn").style.display = currentQuestion === questions.length - 1 ? "inline-block" : "none";
+}
+
+document.getElementById("nextBtn").onclick = () => {
+  const selected = document.querySelector("input[name='option']:checked");
+  if (selected) {
+    answers[currentQuestion] = parseInt(selected.value);
+    currentQuestion++;
+    showQuestion();
+  } else {
+    alert("請選擇一個選項！");
+  }
+};
+
+document.getElementById("prevBtn").onclick = () => {
+  currentQuestion--;
+  showQuestion();
+};
+
+document.getElementById("submitBtn").onclick = () => {
+  const selected = document.querySelector("input[name='option']:checked");
+  if (selected) answers[currentQuestion] = parseInt(selected.value);
+  else return alert("請選擇一個選項！");
+
+  let dog = 0, cat = 0;
+  answers.forEach((idx, i) => {
+    const opt = questions[i].options[idx];
+    if (opt.type === "dog") dog += opt.score;
+    else if (opt.type === "cat") cat += opt.score;
+  });
+
+  const finalType = dog >= cat ? "狗" : "貓";
+  fetch(`/recommend?type=${finalType}`)
+    .then(res => res.json())
+    .then(animal => {
+      const rbox = document.getElementById("result-box");
+      const ainfo = document.getElementById("animal-info");
+      ainfo.innerHTML = `
+        <img src="${animal.album_file}" alt="animal"><br>
+        <strong>${animal.animal_kind}｜${animal.animal_Variety}</strong><br>
+        性別：${animal.animal_sex}｜年齡：約 ${animal.animal_age}<br>
+        地區：${animal.animal_place}<br>
+        收容所：${animal.shelter_name}
+      `;
+      rbox.style.display = "block";
+      document.getElementById("quiz-box").style.display = "none";
+      document.getElementById("nav-buttons").style.display = "none";
+    });
+};
+</script>
+
+<body class="quiz-body">
+
+</html>

@@ -1,0 +1,126 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Microsoft JhengHei", Arial, sans-serif;
+    background: url("../img/background.png") repeat;
+    background-size: 800px auto;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-container {
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    width: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.login-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.login-container input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+.login-container button {
+    width: 100%;
+    padding: 12px;
+    background-color: #f2db76;
+    color: white;
+    font-size: 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.login-container button:hover {
+    background-color: #e3b44d;
+}
+
+.google-login,
+.register-button {
+    width: 100%;
+    text-align: center;
+    margin-top: 10px;
+    padding: 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 16px;
+    display: inline-block;
+}
+
+.google-login {
+    background-color: #ffc067;
+    color: white;
+}
+
+.google-login:hover {
+    background-color: #eda767;
+}
+
+.register-button {
+    background-color: #f29f5c;
+    color: white;
+}
+
+.register-button:hover {
+    background-color: #ea7f41;
+}
+.btn {
+    width: 100%;
+    display: inline-block;
+    text-align: center;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 6px;
+    border: none;
+    text-decoration: none;
+    box-sizing: border-box;
+    font-family: "Microsoft JhengHei", Arial, sans-serif;
+}
+
+.login-btn {
+    background-color: #f2cd76;
+    color: white;
+    margin-top: 10px;
+}
+
+.login-btn:hover {
+    background-color: #d3a748;
+}
+
+.google-btn {
+    background-color: #e2b16d;
+    color: white;
+    margin-top: 10px;
+}
+
+.google-btn:hover {
+    background-color: #c48b55;
+}
+
+.register-btn {
+    background-color: #ffa963;
+    color: white;
+    margin-top: 10px;
+}
+
+.register-btn:hover {
+    background-color: #ea7f41;
+}

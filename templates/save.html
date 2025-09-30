@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>毛孩認養平台</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/save.css') }}" />
+</head>
+<body>
+  <header>
+            <div class="navbar">
+                <div class="nav-left">
+                    <img
+                        src="static/img/love.png"
+                        alt="Logo"
+                        class="nav-logo"
+                    />
+                    <a href="/" class="logo">毛孩認養平台</a>
+                </div>
+                <nav class="nav-center">
+                    <a href="/" class="nav-item">首頁</a>
+                    <a href="/search" class="nav-item">找毛孩</a>
+                    <!-- 備註:更改16行  -->
+                    <div class="nav-dropdown">
+                        <a href="#" class="nav-item dropdown-toggle">地圖</a>
+                        <div class="dropdown-menu">
+                            <a href="/hospital" class="dropdown-item"
+                                >動物醫院</a
+                            >
+                            <a href="/shelter" class="dropdown-item">收容所</a>
+                        </div>
+                    </div>
+                    <a href="/quizstart" class="nav-item">推薦測驗</a>
+                    <a href="/report_stray" class="nav-item">回報浪浪</a>
+                    <a href="/match" class="nav-item">浪浪探探</a>
+                </nav>
+                <!-- cheng -->
+                <div class="nav-right">
+            <!--<a href="#" class="nav-item">累積斗內</a> -->
+            {% if current_user.is_authenticated %}
+                <span class="nav-item user-name">{{ current_user.username }}</span>
+                <a href="/logout" class="nav-item login-btn">登出</a>
+                {% else %}
+                <a href="/login" class="nav-item login-btn">登入</a>
+                {% endif %}
+</div>
+            </div>
+        </header>
+  <main>
+    <div class="container">
+      <h1 class="title">收藏</h1>
+      <p class="subtitle">這些是您感興趣的毛孩們</p>
+      <!-- 動物卡片區塊 START -->
+      <div class="animal-cards">
+  {% if animals %}
+    {% for animal in animals %}
+      <div class="animal-card"
+           data-animal='{{ animal|tojson|safe }}'
+           onclick="showPopupData(this)">
+        <button class="delete-btn" data-id="{{ animal.animal_id }}" title="移除收藏" onclick="event.stopPropagation();">
+          ✖
+        </button>
+        <img src="{{ animal.album_file }}" alt="毛孩圖片" />
+        <h3>{{ animal.animal_kind }} - {{ animal.animal_Variety }}</h3>
+        <p>{{ animal.animal_place }}</p>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p>目前沒有收藏的毛孩。</p>
+  {% endif %}
+</div>
+      <!-- 動物卡片區塊 END -->
+
+      <!-- 分頁按鈕 START -->
+      <div class="pagination">
+        {% if page > 1 %}
+          <a href="{{ url_for('save', page=page-1) }}" class="page-btn">上一頁</a>
+        {% endif %}
+        <span>第 {{ page }} / {{ total_pages }} 頁</span>
+        {% if page < total_pages %}
+          <a href="{{ url_for('save', page=page+1) }}" class="page-btn">下一頁</a>
+        {% endif %}
+      </div>
+      <!-- 分頁按鈕 END -->
+    </div>
+  </main>
+
+  <!-- 詳細資料彈出小卡 START -->
+  <div class="popup-overlay" id="popup" style="display:none;">
+    <div class="popup-card">
+      <span style="float:right;cursor:pointer;font-size:20px;" onclick="closePopup()">×</span>
+      <img id="popup-img" src="" alt="毛孩圖片" />
+      <h2 class="popup-title" id="popup-title">待命名毛孩</h2>
+      <div class="details-row"><div class="details-label">種類：</div><div class="details-value" id="popup-kind"></div></div>
+      <div class="details-row"><div class="details-label">品種：</div><div class="details-value" id="popup-variety"></div></div>
+      <div class="details-row"><div class="details-label">性別：</div><div class="details-value" id="popup-sex"></div></div>
+      <div class="details-row"><div class="details-label">體型：</div><div class="details-value" id="popup-bodytype"></div></div>
+      <div class="details-row"><div class="details-label">顏色：</div><div class="details-value" id="popup-colour"></div></div>
+      <div class="details-row"><div class="details-label">年齡：</div><div class="details-value" id="popup-age"></div></div>
+      <div class="details-row"><div class="details-label">結紮：</div><div class="details-value" id="popup-sterilization"></div></div>
+      <div class="details-row"><div class="details-label">施打疫苗：</div><div class="details-value" id="popup-bacterin"></div></div>
+      <div class="details-row"><div class="details-label">發現地點：</div><div class="details-value" id="popup-foundplace"></div></div>
+      <div class="details-row"><div class="details-label">收容所：</div><div class="details-value" id="popup-shelter-name"></div></div>
+      <div class="details-row"><div class="details-label">地址：</div><div class="details-value" id="popup-shelter-address"></div></div>
+      <div class="details-row"><div class="details-label">聯絡電話：</div><div class="details-value" id="popup-shelter-tel"></div></div>
+      <div class="details-row"><div class="details-label">開放認養日期：</div><div class="details-value" id="popup-opendate"></div></div>
+    </div>
+  </div>
+  <!-- 詳細資料彈出小卡 END -->
+
+<!-- 平台特色 -->
+        <section class="features-highlight">
+            <h2 class="features-main-title">平台特色</h2>
+            <p class="features-subtitle">
+                結合現代科技與人性關懷，提供最完整的認養服務
+            </p>
+            <div class="features-container">
+                <a href="{{ url_for('search') }}" class="feature-card">
+                    <div class="icon-circle">
+                        <img
+                            src="{{ url_for('static', filename='img/search-icon.png') }}"
+                            alt="智慧搜尋"
+                        />
+                    </div>
+                    <h3>智慧搜尋</h3>
+                    <p>根據您的喜好找到最適合的毛孩</p>
+                </a>
+
+                <a href="{{ url_for('shelter') }}" class="feature-card">
+                    <div class="icon-circle">
+                        <img
+                            src="{{ url_for('static', filename='img/map_icon.png') }}"
+                            alt="收容所地圖"
+                        />
+                    </div>
+                    <h3>收容所地圖</h3>
+                    <p>查看附近的收容所和動物醫院</p>
+                </a>
+
+                <a href="{{ url_for('report_stray') }}" class="feature-card">
+                    <div class="icon-circle">
+                        <img
+                            src="{{ url_for('static', filename='img/camera_icon.png') }}"
+                            alt="回報浪浪"
+                        />
+                    </div>
+                    <h3>回報浪浪</h3>
+                    <p>拍照回報流浪動物，幫助牠們找到家</p>
+                </a>
+
+                <a href="{{ url_for('match') }}" class="feature-card">
+                    <div class="icon-circle">
+                        <img
+                            src="{{ url_for('static', filename='img/brain_icon.png') }}"
+                            alt="浪浪探探"
+                        />
+                    </div>
+                    <h3>浪浪探探</h3>
+                    <p>透過測驗找到最適合您的寵物</p>
+                </a>
+            </div>
+        </section>
+        <!-- 備註: 平台特色全部(end)-->
+
+   <!-- CTA 區塊 -->
+<section class="cta-section">
+  <h2>準備好迎接新家人了嗎？</h2>
+  <p>每一次認養都是生命的重新開始，讓愛延續下去</p>
+  <a href="/search" class="cta-button">立即開始認養之旅</a>
+</section>
+      <div class="floating-helper">
+    <div class="content">
+      <div class="speech-bubble">收養我吧！</div>
+      <img src="{{ url_for('static', filename='img/cat2.png') }}" alt="可愛角色" />
+    </div>
+    </div>
+
+
+  <!-- 引入 JavaScript -->
+  <script>
+    function showPopup(animal) {
+      document.getElementById('popup-img').src = animal.album_file;
+      document.getElementById('popup-title').innerText = animal.animal_title || animal.animal_kind + '-' + animal.animal_Variety;
+      document.getElementById('popup-kind').innerText = animal.animal_kind;
+      document.getElementById('popup-variety').innerText = animal.animal_Variety;
+      document.getElementById('popup-sex').innerText = animal.animal_sex;
+      document.getElementById('popup-bodytype').innerText = animal.animal_bodytype;
+      document.getElementById('popup-colour').innerText = animal.animal_colour;
+      document.getElementById('popup-age').innerText = animal.animal_age;
+      document.getElementById('popup-sterilization').innerText = animal.animal_sterilization;
+      document.getElementById('popup-bacterin').innerText = animal.animal_bacterin;
+      document.getElementById('popup-foundplace').innerText = animal.animal_foundplace;
+      document.getElementById('popup-shelter-name').innerText = animal.shelter_name;
+      document.getElementById('popup-shelter-address').innerText = animal.shelter_address;
+      document.getElementById('popup-shelter-tel').innerText = animal.shelter_tel;
+      document.getElementById('popup-opendate').innerText = animal.animal_opendate;
+      document.getElementById('popup').style.display = 'block';
+    }
+    function closePopup() {
+      document.getElementById('popup').style.display = 'none';
+    }
+  </script>
+  <script src="{{ url_for('static', filename='js/detail-popup.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/save.js') }}"></script>
+</body>
+</html>

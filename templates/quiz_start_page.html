@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>推薦測驗</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/quiz.css') }}">
+</head>
+<body class="quiz-start-page">
+  <div class="quiz-start-container">
+    <h1 class="quiz-title">你是哪種個性適合的寵物呢？</h1>
+
+    <div class="pet-icons">
+      <img src="{{ url_for('static', filename='img/d.png') }}" alt="狗狗">
+      <img src="{{ url_for('static', filename='img/c.png') }}" alt="貓貓">
+    </div>
+
+    <p class="quiz-description">
+      有些人天生活潑忠誠，像狗一樣熱情；有些人冷靜獨立，像貓一樣優雅。<br>
+      一起測驗看看你適合哪種靈魂浪浪吧！
+    </p>
+
+    <a href="/quiz" class="start-btn">開始測驗</a>
+  </div>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+    const currentPath = window.location.pathname;
+    const navItems = document.querySelectorAll('.nav-center .nav-item');
+
+    navItems.forEach(item => {
+      if (item.getAttribute('href') === currentPath) {
+        item.classList.add('active');
+          }
+        });
+      });
+  </script>
+</body>
+</html>

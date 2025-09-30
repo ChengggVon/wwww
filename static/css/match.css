@@ -1,0 +1,770 @@
+/* 全頁面背景 */
+body {
+  margin: 0;
+  font-family: 'Noto Sans TC', sans-serif;
+  background-color: #ffedd5; /* 淺橘色背景 */
+  color: #1f2937; /* 深灰文字 */
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #ffffff; /* 白色背景 */
+  padding: 0.75rem 2rem;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.1);
+}
+
+/* 左邊 logo */
+.nav-left {
+  display: flex;
+  align-items: center; /* 讓圖片與文字垂直置中 */
+  gap: 5px;           /* 圖片與文字間距 */
+}
+
+.nav-logo {
+  height: 35px;
+  width: auto;
+}
+
+.nav-left .logo {
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: #f97316;
+  text-decoration: none;
+  line-height: 1;      /* 避免多餘上下空間 */
+}
+
+/* 中間導覽連結 */
+.nav-center {
+  display: flex;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+/* 右邊連結 */
+.nav-right {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+/* 導覽項目 */
+.nav-item {
+  color: #6b6a6a; /* 字體灰色 */
+  text-decoration: none;
+  cursor: pointer;
+  position: relative;
+  background-color: transparent;
+  transition: background-color 0.3s ease;
+  padding: 0.5rem 1.2rem;
+  border-radius: 12px;
+}
+
+
+/* 滑鼠移到 nav-item 背景變淺橘色 */
+.nav-item:hover {
+  background-color: #fee2b3; /* 淺橘色背景 */
+  color: #f97316; /* 滑鼠移入字還是黑色 */
+  border-radius: 12px;
+}
+
+.nav-item.active {
+  background-color: #fee2b3; /* 淺橘色背景 */
+  color: #f97316;
+  border-radius: 12px;
+       
+}
+
+
+/* 下拉選單容器 */
+.nav-dropdown {
+  position: relative;
+}
+
+
+/* 下拉選單 */
+.dropdown-toggle::after {
+  content: " ▼";
+  font-size: 0.7rem;
+  color: #6b6a6a;
+}
+
+/* 下拉內容 */
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  background-color: white;
+  color: #1f2937;
+  top: 100%;
+  left: 0;
+  min-width: 140px;
+  box-shadow: 0 4px 8px rgb(0 0 0 / 0.15);
+  border-radius: 12px;
+  z-index: 10;
+}
+
+/* 滑鼠移到有下拉選單的項目時顯示 */
+.nav-dropdown:hover .dropdown-menu {
+  display: block;
+  border-radius: 12px;
+}
+
+.dropdown-item {
+  padding: 0.5rem 1rem;
+  display: block;
+  text-decoration: none;
+  color: #6b6a6a;       /* 下拉選單字體灰色 */
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  border-radius: 12px;
+}
+
+.dropdown-item:hover {
+  background-color: #fee2b3; /* 淺橘色背景 */
+  color: #f97316;            /* 滑鼠移入時字體也是黑色 */
+}
+
+/*登入*/
+
+.login-btn {
+  background-color: #f97316; /* 鮮橘色 */
+  color: white !important;
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+  border: none;
+  display: inline-block;
+}
+
+.login-btn:hover {
+  background-color: #fb923c; /* 淺橘色 */
+  color: white !important;
+  cursor: pointer;
+}
+
+/* main 內容容器 */
+main .container {
+  max-width: 1200px;
+  margin: 2rem auto 4rem;
+  background-color: #ffedd5; /* 淺橘背景 */
+  padding: 2rem;
+  border-radius: 12px;
+}
+
+/* 內容標題 */
+.title {
+  font-size: 2.25rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  text-align: center;
+  color: #4b5563;
+  margin-bottom: 2rem;
+}
+
+/* Grid 排版 */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  justify-items: center;
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* 卡片 */
+.card {
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.1);
+  width: 280px;
+  overflow: hidden;
+}
+
+/* 圖片區 */
+.img-wrapper {
+  position: relative;
+  width: 100%;
+  height: 160px;
+  overflow: hidden;
+}
+
+.img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+}
+
+/* 精選標籤 */
+.badge {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  background-color: #f97316;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.5rem;
+  border-radius: 9999px;
+}
+
+/* 文字資訊 */
+.info {
+  background-color: #fde68a;
+  padding: 1rem;
+}
+
+.name {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 0.25rem;
+}
+
+.details {
+  font-size: 0.875rem;
+  color: #374151;
+  margin-bottom: 0.5rem;
+}
+
+.location {
+  font-size: 0.875rem;
+  color: #4b5563;
+  margin-bottom: 0.75rem;
+}
+
+/* 標籤 */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tag {
+  background-color: white;
+  border: 1px solid #d1d5db;
+  color: #374151;
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 9999px;
+}
+
+/* 滑鼠移入卡片時的跳動縮放特效 */
+.card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: scale(1.05) translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+.card .img-wrapper img {
+  transition: transform 0.3s ease;
+}
+
+.card:hover .img-wrapper img {
+  transform: scale(1.1);
+}
+
+
+/* 分頁按鈕簡單樣式 */
+.pagination {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.pagination a, .pagination span {
+  display: inline-block;
+  padding: 6px 12px;
+  margin: 0 4px;
+  background: #f8f8f8;
+  border: 1px solid #ddd;
+  color: #333;
+  border-radius: 5px;
+  text-decoration: none;
+  cursor: pointer;
+  min-width: 32px;
+}
+
+.pagination span {
+  font-weight: bold;
+  background: #333;
+  color: #fff;
+  cursor: default;
+}
+
+.pagination a:hover {
+  background: #ddd;
+}
+
+/* popup 樣式 */
+.popup-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background-color: rgba(0,0,0,0.65);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.popup-card {
+  background: rgb(233, 236, 74);
+  border-radius: 12px;
+  padding: 25px;
+  width: 600px;
+  max-height: 80vh;
+  position: relative;
+  overflow-y: auto;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.popup-card img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.popup-close {
+  position: absolute;
+  top: 0px; right: 4px;
+  cursor: pointer;
+  font-size: 26px;
+  font-weight: bold;
+}
+
+.popup-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #222;
+  margin-bottom: 8px;
+}
+
+.details-row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.details-label {
+  width: 140px;
+  font-weight: 600;
+  color: #555;
+}
+
+.details-value {
+  flex: 1;
+  color: #333;
+}
+
+.tag {
+  display: inline-block;
+  background-color: #f0f0f0;
+  color: #555;
+  padding: 3px 8px;
+  margin: 3px 5px 3px 0;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+
+/* CTA 區塊樣式 */
+.cta-section {
+  background: linear-gradient(to right, #ff9966, #ff5e62);
+  color: white;
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.cta-section h2 {
+  font-size: 2em;
+  margin-bottom: 15px;
+}
+
+.cta-section p {
+  font-size: 1.2em;
+  margin-bottom: 25px;
+}
+
+.cta-button {
+  background-color: white;
+  color: #ff5e62;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 30px;
+  font-size: 1em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.cta-button:hover {
+  background-color: #ffe3dc;
+}
+
+/* 右下角角色 */
+.floating-helper {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+  transform: scale(0.85); /* 整體縮小為 85% 大小 */
+  transform-origin: bottom right; /* 從右下角縮放 */
+}
+
+/* 內部容器置中排列 */
+.floating-helper .content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 泡泡在圖片正上方，浮動效果 */
+.floating-helper .speech-bubble {
+  background: #ffffff;
+  color: #ff8000;
+  padding: 12px 18px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.15);
+  font-size: 18px;
+  animation: float 2s ease-in-out infinite;
+}
+
+/* 角色圖固定不動 */
+.floating-helper img {
+  width: 80px;
+  height: auto;
+}
+
+/* 浮動動畫（Y軸） */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-16px); }
+  100% { transform: translateY(0px); }
+}
+
+
+/*平台特色*/
+.features-highlight {
+  padding: 60px 20px;
+  text-align: center;
+  background-color: #fff;
+}
+
+.features-main-title {
+  font-size: 2em;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #222;
+}
+
+.features-subtitle {
+  font-size: 1em;
+  color: #666;
+  margin-bottom: 40px;
+}
+
+.features-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.feature-card {
+  background-color: #fff700;
+  padding: 24px 20px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+}
+
+.icon-circle {
+  background-color: #ff6f5a;
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-circle img {
+  width: 28px;
+  height: 28px;
+}
+
+.feature-card h3 {
+  font-size: 1.1em;
+  margin-bottom: 8px;
+  color: #222;
+}
+
+.feature-card p {
+  font-size: 0.95em;
+  color: #444;
+}
+
+/* ====== 動物配對卡片區塊 ====== */
+.animal-card-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 350px;
+  position: relative; /* 讓 swipe-btn 絕對定位於 wrapper */
+}
+
+/* 動物配對卡片放大 1.5 倍 */
+.animal-card {
+  position: relative;
+  width: 570px;    /* 380px * 1.5 */
+  height: 510px;   /* 340px * 1.5 */
+  margin-top: 2rem; /* 卡片離上方距離 */
+  background: transparent;
+  border-radius: 18px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.10);
+  overflow: hidden;
+  border: 4px solid #fff; /* 薄白色外框 */
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  padding: 0;
+  z-index: 2;
+}
+
+.animal-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 14px;
+}
+
+/* 動物配對卡片資訊縮小 0.8 倍 */
+.animal-info {
+  font-size: 0.8em;
+  padding: 14px 18px 11px 14px;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  background: rgba(255,255,255,0.6);
+  color: #1f2937;
+  border-bottom-left-radius: 14px;
+  border-top-right-radius: 18px;
+  min-width: 60%;
+  max-width: 90%;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.animal-info h3 {
+  font-size: 1.38rem;
+  font-weight: 700;
+  margin: 0 0 7px 0;
+  color: #f97316;
+}
+
+.animal-info p {
+  font-size: 1.18rem;
+  margin: 0 0 3.6px 0;
+  color: #374151;
+}
+.swipe-left {
+  left: 0;
+  margin-left: -80px;
+}
+
+.swipe-right {
+  right: 0;
+  margin-right: -80px;
+}
+
+.save-btn {
+  display: block;
+  margin: 1rem auto;
+  padding: 8px 22px;
+  background: #ff5e62;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  font-size: 1em;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s;
+  
+}
+
+
+
+
+.animal-card-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.animal-card {
+  display: flex;
+  align-items: center; /* 垂直置中 */
+  
+}
+
+.icon-left {
+  margin-right: 12px; /* 叉叉和動物資訊之間留點空隙 */
+  cursor: pointer;    /* 滑鼠移上去變成手指 */
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+
+    /* 加入定位左右圖示的 CSS */
+    .animal-card-wrapper {
+      position: relative; /* 必須，讓子元素絕對定位依附 */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 350px;
+    }
+    .icon-left,
+    .icon-right {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .icon-left {
+      left: -60px; /* 卡片左側外面 */
+    }
+    .icon-right {
+      right: -60px; /* 卡片右側外面 */
+    }
+    .icon-left svg,
+    .icon-right svg {
+      width: 50px;
+      height: 50px;
+      opacity: 0.9;
+      display: block;
+    }
+    .icon-left:hover,
+    .icon-right:hover {
+      transform: translateY(-50%) scale(1.2);
+    }
+
+    /* ...existing code... */
+
+.animal-card-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-left,
+.icon-right {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  width: 100px;
+  height: 100px;
+}
+
+.icon-left {
+  left: -200px;   /* 原本 -60px，改小讓圖示更靠近卡片 */
+}
+
+.icon-right {
+  right: -200px;  /* 原本 -60px，改小讓圖示更靠近卡片 */
+}
+
+.icon-left:hover,
+.icon-right:hover {
+  transform: translateY(-50%) scale(1.2);
+}
+
+/* 右下角角色 */
+.floating-helper {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+  transform: scale(0.85); /* 整體縮小為 85% 大小 */
+  transform-origin: bottom right; /* 從右下角縮放 */
+}
+
+/* 內部容器置中排列 */
+.floating-helper .content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 泡泡在圖片正上方，浮動效果 */
+.floating-helper .speech-bubble {
+  background: #ffffff;
+  color: #ff8000;
+  padding: 12px 18px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.15);
+  font-size: 18px;
+  animation: float 2s ease-in-out infinite;
+}
+
+/* 角色圖固定不動 */
+.floating-helper img {
+  width: 80px;
+  height: auto;
+}
+
+/* 浮動動畫（Y軸） */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-16px); }
+  100% { transform: translateY(0px); }
+}
+
+
+/* ...existing code... */

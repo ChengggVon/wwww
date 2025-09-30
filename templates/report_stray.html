@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>回報流浪動物</title>
+        <!-- 導覽列設計樣式 -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <!-- 回報頁面獨立樣式 -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/report_stray.css') }}">
+</head>
+<body>
+    <!--導覽列 START -->
+    <header>
+        <div class="navbar">
+        <div class="nav-left">
+            <img src="static/img/love.png" alt="Logo" class="nav-logo">
+            <a href="/" class="logo">浪浪認養平台</a>
+        </div>
+        <nav class="nav-center">
+            <a href="/" class="nav-item">首頁</a>
+            <a href="/search" class="nav-item">找浪浪</a>    <!-- 備註:更改16行  --> 
+            <div class="nav-dropdown">
+            <a href="#" class="nav-item dropdown-toggle">地圖</a>
+            <div class="dropdown-menu">
+                <a href="/hospital" class="dropdown-item">動物醫院</a>
+                <a href="/shelter" class="dropdown-item">收容所</a>
+            </div>
+            </div>
+            <a href="/quizstart" class="nav-item">推薦測驗</a>
+            <a href="/report_stray" class="nav-item">回報浪浪</a>
+            <a href="/match" class="nav-item">浪浪探探</a>
+        </nav>
+        <!-- cheng -->
+       <div class="nav-right">
+                <!--<a href="#" class="nav-item">累積斗內</a> -->
+                {% if current_user.is_authenticated %}
+                    <span class="nav-item user-name">{{ current_user.username }}</span>
+                    <a href="/logout" class="nav-item login-btn">登出</a>
+                    {% else %}
+                    <a href="/login" class="nav-item login-btn">登入</a>
+                    {% endif %}
+</div>
+        </div>
+    </header>
+    <!--導覽列 END -->
+    <div class="header-section">
+        <div class="container"><div class="header-section"><h1>回報流浪動物</h1>
+        <p>您的影像回報能幫助動物識別與管理及尋求救助</p></div></div>
+        <div class="button-group">
+            <a href="#" class="btn" data-target="report-online">線上回報</a>
+            <a href="#" class="btn active" data-target="line-bot">LINE快速通報</a>
+            <a href="#" class="btn" data-target="reported-cases">已回報案例</a>
+        </div>
+
+
+        <section id="report-online" class="section-block tab-section">
+            <h2 class="section-title">線上回報</h2>
+            <div class="section-body">
+                <p>尚未實作的內容區塊，可在此填寫線上回報表單。</p>
+            </div>
+        </section>
+
+
+        <section id="line-bot" class="section-block">
+            <h2 class="section-title">
+                <img src="{{ url_for('static', filename='img/icon-camera.png') }}" class="icon-camera" alt="camera icon">
+                浪浪拍照機器人
+            </h2>
+
+            <div class="section-body section-flex">
+                <div class="qr-container">
+                <img src="https://qr-official.line.me/sid/L/418qiozp.png" alt="QR code">
+                <p class="qr-label">掃描 QR Code 加入好友<br>或搜尋 LINE ID: <span>@418qiozp</span></p>
+                </div>
+                <div class="info-container">
+                <h3>功能說明：</h3>
+                <ul>
+                    <li>拍照上傳並回報流浪動物照片</li>
+                    <li>自動定位功能，記錄發現地點</li>
+                    <li>AI智慧分析動物狀況</li>
+                    <li>即時查詢附近動物醫院</li>
+                    <li>即時通報給相關救援單位</li>
+                </ul>
+                <a href="https://line.me/R/ti/p/@418qiozp" class="btn line-cta">
+                    <img src="{{ url_for('static', filename='img/icon-link.png') }}" alt="link icon">
+                    開啟LINE加入好友
+                </a>
+
+                </div>
+            </div>
+        </section>
+
+
+
+        <section id="group-section" class="section-block blue">
+            <h2 class="section-title blue">
+                <img src="{{ url_for('static', filename='img/icon-group.png') }}" class="icon-camera" alt="link icon">
+                浪浪救援通報群組
+            </h2>
+
+            <div class="section-body section-flex">
+                <div class="qr-container blue">
+                <img src="{{ url_for('static', filename='img/line_qrcode_group.png') }}" alt="QR code">
+                <p class="qr-label blue">掃描 QR Code 加入群組<br>或點擊右邊按鈕直接加入</p>
+                </div>
+
+                <div class="info-container blue">
+                <h3>群組功能：</h3>
+                <ul>
+                    <li>接收即時回報浪浪資訊</li>
+                    <li>志工立即處理與轉發</li>
+                    <li>成功通報範例分享</li>
+                </ul>
+                <a href="https://line.me/ti/g/LLE5EtDPGk" class="btn line-cta blue">
+                    <img src="{{ url_for('static', filename='img/icon-chat.png') }}" alt="link icon">
+                    開啟LINE加入群組
+                </a>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="process-section" class="section-block orange section-process">
+            <h2 class="section-title orange">快速回報流程</h2>
+            <div class="steps">
+                <div class="step">
+                <span class="circle">1</span>
+                <p class="step-title">發現流浪動物</p>
+                <p class="step-desc">立即拍照記錄動物狀況與位置</p>
+                </div>
+                <div class="step">
+                <span class="circle">2</span>
+                <p class="step-title">LINE快速上傳</p>
+                <p class="step-desc">使用拍照機器人或群組快速分享</p>
+                </div>
+                <div class="step">
+                <span class="circle">3</span>
+                <p class="step-title">等待救援</p>
+                <p class="step-desc">專業團隊將盡快前往現場處理</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="reported-cases" class="section-block orange">
+            <h2 class="section-title orange">
+                <img src="{{ url_for('static', filename='img/icon-home.png') }}" class="icon-camera" alt="paw icon">
+                已回報案例
+            </h2>
+            <div class="section-body" id="reported-cases-list">
+            <!-- 案例卡片將由 JavaScript 動態生成 -->
+            </div>
+        </section>
+
+    </div>
+
+      <div class="floating-helper">
+    <div class="content">
+      <div class="speech-bubble">收養我吧！</div>
+      <img src="{{ url_for('static', filename='img/cat2.png') }}" alt="可愛角色" />
+    </div>
+    </div>
+    <script src="{{ url_for('static', filename='js/detail-popup.js') }}"></script>
+
+    <script src="{{ url_for('static', filename='js/report_stray.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/render_cases.js') }}"></script>
+
+    <script>
+            document.addEventListener("DOMContentLoaded", () => {
+                const currentPath = window.location.pathname;
+                const navItems = document.querySelectorAll(
+                    ".nav-center .nav-item"
+                );
+
+                navItems.forEach((item) => {
+                    if (item.getAttribute("href") === currentPath) {
+                        item.classList.add("active");
+                    }
+                });
+            });
+        </script>
+
+</body>
+</html>

@@ -1,0 +1,252 @@
+[
+  {
+    "question": "當你下班回家後，最想做的事情是？",
+    "options": [
+      {
+        "text": "有人等我，一起出門散步",
+        "type": "dog",
+        "score": 2
+      },
+      {
+        "text": "找朋友聊聊天",
+        "type": "dog",
+        "score": 1
+      },
+      {
+        "text": "窩在沙發上獨處",
+        "type": "cat",
+        "score": 1
+      },
+      {
+        "text": "立刻關房門，獨處才是放鬆",
+        "type": "cat",
+        "score": 2
+      }
+    ]
+  },
+  {
+    "question": "你對「界限感」的需求是？",
+    "options": [
+      {
+        "text": "我喜歡密切互動",
+        "type": "dog",
+        "score": 2
+      },
+      {
+        "text": "適度接觸，彼此陪伴",
+        "type": "dog",
+        "score": 1
+      },
+      {
+        "text": "彼此獨立比較舒服",
+        "type": "cat",
+        "score": 1
+      },
+      {
+        "text": "最好各過各的",
+        "type": "cat",
+        "score": 2
+      }
+    ]
+  },
+  {
+    "question": "假日時你傾向的生活方式是？",
+    "options": [
+      {
+        "text": "早起規劃行程",
+        "type": "dog",
+        "score": 2
+      },
+      {
+        "text": "和人一起活動",
+        "type": "dog",
+        "score": 1
+      },
+      {
+        "text": "喜歡宅家耍廢",
+        "type": "cat",
+        "score": 1
+      },
+      {
+        "text": "一整天不出門也可以",
+        "type": "cat",
+        "score": 2
+      }
+    ]
+  },
+  {
+    "question": "你更能接受哪種互動關係？",
+    "options": [
+      {
+        "text": "主動親暱的互動",
+        "type": "dog",
+        "score": 2
+      },
+      {
+        "text": "一起活動為主",
+        "type": "dog",
+        "score": 1
+      },
+      {
+        "text": "偶爾互動就好",
+        "type": "cat",
+        "score": 1
+      },
+      {
+        "text": "請保持距離但別消失",
+        "type": "cat",
+        "score": 2
+      }
+    ]
+  },
+  {
+    "question": "當遇到壓力大時，你的反應是？",
+    "options": [
+      {
+        "text": "馬上去運動或傾訴",
+        "type": "dog",
+        "score": 2
+      },
+      {
+        "text": "需要有人陪",
+        "type": "dog",
+        "score": 1
+      },
+      {
+        "text": "我選擇躲起來自己消化",
+        "type": "cat",
+        "score": 1
+      },
+      {
+        "text": "完全不想跟人互動",
+        "type": "cat",
+        "score": 2
+      }
+    ]
+  },
+  {
+    "question": "你面對突發狀況的反應是？",
+    "options": [
+      {
+        "text": "立刻尋求支援",
+        "type": "dog",
+        "score": 2
+      },
+      {
+        "text": "找人討論後行動",
+        "type": "dog",
+        "score": 1
+      },
+      {
+        "text": "自己想清楚再說",
+        "type": "cat",
+        "score": 1
+      },
+      {
+        "text": "盡量不理它",
+        "type": "cat",
+        "score": 2
+      }
+    ]
+  },
+  {
+    "question": "你對生活規律的態度是？",
+    "options": [
+      {
+        "text": "我喜歡有明確作息",
+        "type": "dog",
+        "score": 2
+      },
+      {
+        "text": "能維持基本時間就好",
+        "type": "dog",
+        "score": 1
+      },
+      {
+        "text": "有點亂也沒差",
+        "type": "cat",
+        "score": 1
+      },
+      {
+        "text": "想做什麼就做什麼",
+        "type": "cat",
+        "score": 2
+      }
+    ]
+  },
+  {
+    "question": "你在群體中的角色是？",
+    "options": [
+      {
+        "text": "喜歡主動發起活動",
+        "type": "dog",
+        "score": 2
+      },
+      {
+        "text": "配合大家也可以",
+        "type": "dog",
+        "score": 1
+      },
+      {
+        "text": "多數時間安靜聽人說話",
+        "type": "cat",
+        "score": 1
+      },
+      {
+        "text": "避免參與群體互動",
+        "type": "cat",
+        "score": 2
+      }
+    ]
+  },
+  {
+    "question": "你喜歡的陪伴方式是？",
+    "options": [
+      {
+        "text": "黏在一起整天最好",
+        "type": "dog",
+        "score": 2
+      },
+      {
+        "text": "一起做些事情就好",
+        "type": "dog",
+        "score": 1
+      },
+      {
+        "text": "可以在同個空間各做各的",
+        "type": "cat",
+        "score": 1
+      },
+      {
+        "text": "各自在不同空間最自在",
+        "type": "cat",
+        "score": 2
+      }
+    ]
+  },
+  {
+    "question": "你最重視的生活價值是？",
+    "options": [
+      {
+        "text": "穩定、安全感",
+        "type": "dog",
+        "score": 2
+      },
+      {
+        "text": "有人陪伴",
+        "type": "dog",
+        "score": 1
+      },
+      {
+        "text": "自由、獨立",
+        "type": "cat",
+        "score": 2
+      },
+      {
+        "text": "空間與節奏由我掌控",
+        "type": "cat",
+        "score": 1
+      }
+    ]
+  }
+]

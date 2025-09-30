@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8" />
+    <title>找浪浪</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/search.css') }}" />
+</head>
+<body>
+  <header>
+    <div class="navbar">
+      <div class="nav-left">
+        <img src="static/img/love.png" alt="Logo" class="nav-logo">
+        <a href="/" class="logo">浪浪認養平台</a>
+      </div>
+      <nav class="nav-center">
+        <a href="/" class="nav-item">首頁</a>
+        <a href="/search" class="nav-item">找浪浪</a>    <!-- 備註:更改16行  --> 
+        <div class="nav-dropdown">
+          <a href="#" class="nav-item dropdown-toggle">地圖</a>
+          <div class="dropdown-menu">
+            <a href="/hospital" class="dropdown-item">動物醫院</a>
+            <a href="/shelter" class="dropdown-item">收容所</a>
+          </div>
+        </div>
+        <a href="/quizstart" class="nav-item">推薦測驗</a>
+        <a href="/report_stray" class="nav-item">回報浪浪</a>
+        <a href="/match" class="nav-item">浪浪探探</a>
+      </nav>
+      <!-- cheng -->
+      <div class="nav-right">
+    <!--<a href="#" class="nav-item">累積斗內</a> -->
+    {% if current_user.is_authenticated %}
+                    <span class="nav-item user-name">{{ current_user.username }}</span>
+                    <a href="/logout" class="nav-item login-btn">登出</a>
+                    {% else %}
+                    <a href="/login" class="nav-item login-btn">登入</a>
+                    {% endif %}
+</div>
+    </div>
+  </header>
+      <div class="container">
+        <h1>浪浪篩選搜尋</h1>
+        <form id="searchForm" method="get" action="/search" class="search-form">
+            <div class="form-group">
+            <label for="place">收容所縣市：</label>
+            <select name="place" id="place">
+                <option value="">--請選擇縣市--</option>
+                <option value="基隆市" {% if request.args.get('place') == '基隆市' %}selected{% endif %}>基隆市</option>
+                <option value="臺北市" {% if request.args.get('place') == '臺北市' %}selected{% endif %}>臺北市</option>
+                <option value="新北市" {% if request.args.get('place') == '新北市' %}selected{% endif %}>新北市</option>
+                <option value="桃園市" {% if request.args.get('place') == '桃園市' %}selected{% endif %}>桃園市</option>
+                <option value="新竹市" {% if request.args.get('place') == '新竹市' %}selected{% endif %}>新竹市</option>
+                <option value="新竹縣" {% if request.args.get('place') == '新竹縣' %}selected{% endif %}>新竹縣</option>
+                <option value="苗栗縣" {% if request.args.get('place') == '苗栗縣' %}selected{% endif %}>苗栗縣</option>
+                <option value="臺中市" {% if request.args.get('place') == '臺中市' %}selected{% endif %}>臺中市</option>
+                <option value="彰化縣" {% if request.args.get('place') == '彰化縣' %}selected{% endif %}>彰化縣</option>
+                <option value="南投縣" {% if request.args.get('place') == '南投縣' %}selected{% endif %}>南投縣</option>
+                <option value="雲林縣" {% if request.args.get('place') == '雲林縣' %}selected{% endif %}>雲林縣</option>
+                <option value="嘉義市" {% if request.args.get('place') == '嘉義市' %}selected{% endif %}>嘉義市</option>
+                <option value="嘉義縣" {% if request.args.get('place') == '嘉義縣' %}selected{% endif %}>嘉義縣</option>
+                <option value="臺南市" {% if request.args.get('place') == '臺南市' %}selected{% endif %}>臺南市</option>
+                <option value="高雄市" {% if request.args.get('place') == '高雄市' %}selected{% endif %}>高雄市</option>
+                <option value="屏東縣" {% if request.args.get('place') == '屏東縣' %}selected{% endif %}>屏東縣</option>
+                <option value="台東縣" {% if request.args.get('place') == '台東縣' %}selected{% endif %}>台東縣</option>
+                <option value="花蓮縣" {% if request.args.get('place') == '花蓮縣' %}selected{% endif %}>花蓮縣</option>
+                <option value="宜蘭縣" {% if request.args.get('place') == '宜蘭縣' %}selected{% endif %}>宜蘭縣</option>
+                <option value="澎湖縣" {% if request.args.get('place') == '澎湖縣' %}selected{% endif %}>澎湖縣</option>
+                <option value="金門縣" {% if request.args.get('place') == '金門縣' %}selected{% endif %}>金門縣</option>
+                <option value="連江縣" {% if request.args.get('place') == '連江縣' %}selected{% endif %}>連江縣</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="shelter">收容所：</label>
+            <select name="shelter" id="shelter">
+                <option value="">--請選擇收容所--</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="kind">種類：</label>
+            <select name="kind" id="kind">
+                <option value="" {% if not request.args.get('kind') %}selected{% endif %}>--不限--</option>
+                <option value="貓" {% if request.args.get('kind') == '貓' %}selected{% endif %}>貓</option>
+                <option value="狗" {% if request.args.get('kind') == '狗' %}selected{% endif %}>狗</option>
+                <option value="其他" {% if request.args.get('kind') not in ['貓', '狗', None, ''] %}selected{% endif %}>其他</option>
+            </select>
+        </div>
+
+
+        <div class="form-group">
+            <label for="sex">性別：</label>
+            <select name="sex" id="sex">
+                <option value="">--不限--</option>
+                <option value="M" {% if request.args.get('sex') == 'M' %}selected{% endif %}>公</option>
+                <option value="F" {% if request.args.get('sex') == 'F' %}selected{% endif %}>母</option>
+                <option value="N" {% if request.args.get('sex') == 'N' %}selected{% endif %}>未定</option>
+            </select>
+        </div>    
+
+        <div class="form-group">
+            <label for="sort">排序方式：</label>
+            <select name="sort" id="sort">
+                <option value="">--請選擇排序--</option>
+                <option value="newest" {% if request.args.get('sort') == 'newest' %}selected{% endif %}>最新加入</option>
+                <option value="oldest" {% if request.args.get('sort') == 'oldest' %}selected{% endif %}>最早加入</option>
+                <option value="age_asc" {% if request.args.get('sort') == 'age_asc' %}selected{% endif %}>年齡：年輕到年長</option>
+                <option value="age_desc" {% if request.args.get('sort') == 'age_desc' %}selected{% endif %}>年齡：年長到年輕</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="color">花色：</label>
+            <input type="text" id="color" name="color" value="{{ request.args.get('color', '') }}">
+        </div>
+
+        <div class="form-group">
+            <label for="animal_subid">收容編號：</label>
+            <input type="text" id="animal_subid" name="animal_subid" value="{{ request.args.get('animal_subid', '') }}">
+        </div>
+
+        <div class="form-group">
+            <button type="submit">搜尋</button>
+        </div>
+
+        </form>
+
+        <h2>搜尋結果</h2>
+        <div class="card-container">
+            {% if results %}
+                {% for animal in results %}
+                <div class="card"
+                    data-kind="{{ animal.animal_kind }}"
+                    data-variety="{{ animal.animal_Variety.strip() }}"
+                    data-sex="{{ animal.animal_sex }}"
+                    data-color="{{ animal.animal_colour }}"
+                    data-age="{{ animal.animal_age }}"
+                    data-sterilization="{{ animal.animal_sterilization }}"
+                    data-bacterin="{{ animal.animal_bacterin }}"
+                    data-foundplace="{{ animal.animal_foundplace }}"
+                    data-opendate="{{ animal.animal_opendate }}"
+                    data-place="{{ animal.animal_place }}"
+                    data-shelter="{{ animal.shelter_name }}"
+                    data-address="{{ animal.shelter_address }}"
+                    data-tel="{{ animal.shelter_tel }}"
+                    data-remark="{{ animal.animal_remark }}"
+                    data-subid="{{ animal.animal_subid }}"
+                    data-img="{{ animal.album_file }}">
+                    <div class="img-wrapper">
+                    {% if animal.album_file == 'https://via.placeholder.com/300x200?text=No+Image' %}
+                        {% if animal.animal_kind == '狗' %}
+                            <img src="{{ url_for('static', filename='img/no_image_dog.png') }}" alt="{{ animal.animal_title }}" class="card-img" />
+                        {% elif animal.animal_kind == '貓' %}
+                            <img src="{{ url_for('static', filename='img/no_image_cat.png') }}" alt="{{ animal.animal_title }}" class="card-img" />
+                        {% else %}
+                            <img src="{{ url_for('static', filename='img/no_image_other.png') }}" alt="{{ animal.animal_title }}" class="card-img" />
+                        {% endif %}
+                    {% else %}
+                            <img src="{{ animal.album_file }}" alt="{{ animal.animal_title }}" class="card-img" />
+                    {% endif %}
+
+                    </div>
+                    <div class="card-content">
+                        <h3>{{ animal.animal_kind }} - {{ animal.animal_Variety.strip() }}</h3>
+                        <p><strong>性別：</strong>
+                            {% if animal.animal_sex == 'M' %}
+                                公
+                            {% elif animal.animal_sex == 'F' %}
+                                母
+                            {% else %}
+                                未知
+                            {% endif %}
+                        </p>
+                        <p><strong>地點：</strong>{{ animal.animal_place }}</p>
+                        <p><strong>收容所：</strong>{{ animal.shelter_name }}</p>
+                        <p><strong>年齡：</strong>
+                            {% if animal.animal_age == 'CHILD' %}
+                                幼年
+                            {% elif animal.animal_age == 'ADULT' %}
+                                成年
+                            {% else %}
+                                未知
+                            {% endif %}
+                        </p>
+                        <p><strong>備註：</strong>{{ animal.animal_remark }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p>查無資料</p>
+            {% endif %}
+        </div>
+
+        <!-- 詳細資訊小卡 & 遮罩 -->
+        <div id="overlay"></div>
+        <div id="detailCard">
+        <button id="closeBtn">關閉</button>
+        <a id="detailImgLink" href="#" target="_blank">
+        <img src="" alt="no image" id="detailImg" />
+        </a>
+
+  
+        <div class="content">
+            <h3 id="detailKind"></h3>
+            <p><strong>種類：</strong><span id="detailVariety"></span></p>
+            <p><strong>性別：</strong><span id="detailSex"></span></p>
+            <p><strong>年齡：</strong><span id="detailAge"></span></p>
+            <p><strong>毛色：</strong><span id="detailColor"></span></p>
+            <p><strong>收容編號：</strong><span id="detailSubid"></span></p>
+            <p><strong>是否絕育：</strong><span id="detailSterilization"></span></p>
+            <p><strong>是否施打疫苗：</strong><span id="detailBacterin"></span></p>
+            <p><strong>尋獲地：</strong><span id="detailFoundplace"></span></p>
+            <p><strong>開放認養日：</strong><span id="detailOpendate"></span></p>
+            <p><strong>地點：</strong><span id="detailPlace"></span></p>
+            <p><strong>收容所：</strong><span id="detailShelter"></span></p>
+            <p><strong>收容所地址：</strong><span id="detailAddress"></span></p>
+            <p><strong>收容所電話：</strong><span id="detailTel"></span></p>
+            <p><strong>已放置天數：</strong><span id="detailDays"></span></p>
+            <p><strong>備註：</strong><span id="detailRemark"></span></p>
+            </div>
+        </div>
+
+
+        <!-- 分頁按鈕（保持不變） -->
+        <div class="pagination">
+        {% if page > 1 %}
+            <a href="{{ url_for('search', place=place, shelter=shelter, kind=kind, sex=sex, color=color, animal_subid=animal_subid, sort=sort, page=page-1) }}">上一頁</a>
+        {% endif %}
+
+        {% if page > 3 %}
+            <a href="{{ url_for('search', place=place, shelter=shelter, kind=kind, sex=sex, color=color, animal_subid=animal_subid, sort=sort, page=1) }}">1</a>
+                <span class="dots">...</span>
+        {% endif %}
+
+            {% for i in range(page-2, page+3) %}
+                {% if i > 0 and i <= total_pages %}
+                    {% if i == page %}
+                    <span class="current">{{ i }}</span>
+                    {% else %}
+                    <a href="{{ url_for('search', place=place, shelter=shelter, kind=kind, sex=sex, color=color, animal_subid=animal_subid, sort=sort, page=i) }}">{{ i }}</a>
+                    {% endif %}
+                {% endif %}
+            {% endfor %}
+
+            {% if page < total_pages - 2 %}
+            <span class="dots">...</span>
+                <a href="{{ url_for('search', place=place, shelter=shelter, kind=kind, sex=sex, color=color, animal_subid=animal_subid, sort=sort, page=total_pages) }}">{{ total_pages }}</a>
+            {% endif %}
+
+            {% if page < total_pages %}
+                <a href="{{ url_for('search', place=place, shelter=shelter, kind=kind, sex=sex, color=color, animal_subid=animal_subid, sort=sort, page=page+1) }}">下一頁</a>
+            {% endif %}
+        </div>
+
+
+    </div>
+
+      <div class="floating-helper">
+    <div class="content">
+      <div class="speech-bubble">收養我吧！</div>
+      <img src="{{ url_for('static', filename='img/cat2.png') }}" alt="可愛角色" />
+    </div>
+    </div>
+    <script src="{{ url_for('static', filename='js/detail-popup.js') }}"></script>
+
+
+    <script src="{{ url_for('static', filename='js/search.js') }}"></script>
+    <!-- 選單js -->
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+    const currentPath = window.location.pathname;
+    const navItems = document.querySelectorAll('.nav-center .nav-item');
+
+    navItems.forEach(item => {
+      if (item.getAttribute('href') === currentPath) {
+        item.classList.add('active');
+          }
+        });
+      });
+    </script>
+</body>
+</html>

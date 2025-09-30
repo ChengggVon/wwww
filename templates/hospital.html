@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <title>台灣動物醫院地圖</title>
+  <link rel="stylesheet" href="/static/css/hospital.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+</head>
+<body>
+  <header>
+    <div class="navbar">
+      <div class="nav-left">
+        <img src="static/img/love.png" alt="Logo" class="nav-logo">
+        <a href="/" class="logo">浪浪認養平台</a>
+      </div>
+      <nav class="nav-center">
+        <a href="/" class="nav-item">首頁</a>
+        <a href="/search" class="nav-item">找浪浪</a>    <!-- 備註:更改16行  --> 
+        <div class="nav-dropdown">
+          <a href="#" class="nav-item dropdown-toggle">地圖</a>
+          <div class="dropdown-menu">
+            <a href="/hospital" class="dropdown-item">動物醫院</a>
+            <a href="/shelter" class="dropdown-item">收容所</a>
+          </div>
+        </div>
+        <a href="/quizstart" class="nav-item">推薦測驗</a>
+        <a href="/report_stray" class="nav-item">回報浪浪</a>
+        <a href="/match" class="nav-item">浪浪探探</a>
+      </nav>
+      <div class="nav-right">
+        <!-- cheng -->
+        <!--<a href="#" class="nav-item">累積斗內</a> -->
+                  {% if current_user.is_authenticated %}
+                    <span class="nav-item user-name">{{ current_user.username }}</span>
+                    <a href="/logout" class="nav-item login-btn">登出</a>
+                    {% else %}
+                    <a href="/login" class="nav-item login-btn">登入</a>
+                    {% endif %}
+</div>
+    </div>
+  </header>
+
+  <main>
+    <div id="sidebar">
+      <div id="controls">
+        <label for="citySelect">選擇縣市：</label>
+        <select id="citySelect"><option value="ALL">全部</option></select>
+        <label for="hospitalSelect">選擇醫院：</label>
+        <select id="hospitalSelect"></select>
+        <button onclick="goToHospital()">前往</button>
+      </div>
+      <div id="info">請點選地圖上的圖示以查看醫院資訊</div>
+    </div>
+    <div id="map"></div>
+  </main>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script>const hospitals = {{ hospitals|tojson }};</script>
+  <script src="/static/js/hospital.js"></script>
+  <!-- 選單js -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+    const currentPath = window.location.pathname;
+    const navItems = document.querySelectorAll('.nav-center .nav-item');
+
+    navItems.forEach(item => {
+      if (item.getAttribute('href') === currentPath) {
+        item.classList.add('active');
+          }
+        });
+      });
+  </script>
+</body>
+</html>

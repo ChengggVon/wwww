@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>毛孩認養平台</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/match.css') }}" />
+  
+</head>
+<body>
+  <header>
+            <div class="navbar">
+                <div class="nav-left">
+                    <img
+                        src="static/img/love.png"
+                        alt="Logo"
+                        class="nav-logo"
+                    />
+                    <a href="/" class="logo">毛孩認養平台</a>
+                </div>
+                <nav class="nav-center">
+                    <a href="/" class="nav-item">首頁</a>
+                    <a href="/search" class="nav-item">找毛孩</a>
+                    <!-- 備註:更改16行  -->
+                    <div class="nav-dropdown">
+                        <a href="#" class="nav-item dropdown-toggle">地圖</a>
+                        <div class="dropdown-menu">
+                            <a href="/hospital" class="dropdown-item"
+                                >動物醫院</a
+                            >
+                            <a href="/shelter" class="dropdown-item">收容所</a>
+                        </div>
+                    </div>
+                    <a href="/quizstart" class="nav-item">推薦測驗</a>
+                    <a href="/report_stray" class="nav-item">回報浪浪</a>
+                    <a href="/match" class="nav-item">浪浪探探</a>
+                </nav>
+                <!-- cheng -->
+                <div class="nav-right">
+                <!--<a href="#" class="nav-item">累積斗內</a> -->
+                {% if current_user.is_authenticated %}
+                    <span class="nav-item user-name">{{ current_user.username }}</span>
+                    <a href="/logout" class="nav-item login-btn">登出</a>
+                    {% else %}
+                    <a href="/login" class="nav-item login-btn">登入</a>
+                    {% endif %}
+</div>
+            </div>
+        </header>
+
+  <!-- ...existing code... -->
+<main>
+  <div class="animal-card-wrapper">
+    {% if animal %}
+      <div class="animal-card-container">
+        <img src="{{ url_for('static', filename='img/x.png') }}" class="icon-left" alt="X" />
+        <div class="animal-card"
+          data-animal-id="{{ animal.animal_id }}"
+          data-animal-kind="{{ animal.animal_kind }}"
+          data-animal-variety="{{ animal.animal_Variety }}"
+          data-animal-sex="{{ animal.animal_sex }}"
+          data-animal-age="{{ animal.animal_age }}"
+          data-animal-place="{{ animal.animal_place }}"
+          data-album-file="{{ animal.album_file }}">
+          <img src="{{ animal.album_file }}" alt="動物照片" class="animal-photo" />
+          <div class="animal-info">
+            <h3>{{ animal.animal_kind }} - {{ animal.animal_Variety }}</h3>
+            <p>性別：
+              {% if animal.animal_sex == 'F' %}
+                女孩
+              {% elif animal.animal_sex == 'M' %}
+                男孩
+              {% endif %}
+            </p>
+            <p>年齡：{{ animal.animal_age }}</p>
+            <p>地點：{{ animal.animal_place }}</p>
+          </div>
+        </div>
+        <img src="{{ url_for('static', filename='img/circle.png') }}" class="icon-right" alt="Circle" />
+      </div>
+      <a href="{{ url_for('save') }}" class="save-btn">檢視收藏</a>
+    {% else %}
+      <p>目前沒有更多可配對的動物！</p>
+    {% endif %}
+  </div>
+</main>
+<!-- ...existing code... -->
+
+ <!-- 平台特色 -->
+        <section class="features-highlight">
+            <h2 class="features-main-title">平台特色</h2>
+            <p class="features-subtitle">
+                結合現代科技與人性關懷，提供最完整的認養服務
+            </p>
+            <div class="features-container">
+                <a href="{{ url_for('search') }}" class="feature-card">
+                    <div class="icon-circle">
+                        <img
+                            src="{{ url_for('static', filename='img/search-icon.png') }}"
+                            alt="智慧搜尋"
+                        />
+                    </div>
+                    <h3>智慧搜尋</h3>
+                    <p>根據您的喜好找到最適合的毛孩</p>
+                </a>
+
+                <a href="{{ url_for('shelter') }}" class="feature-card">
+                    <div class="icon-circle">
+                        <img
+                            src="{{ url_for('static', filename='img/map_icon.png') }}"
+                            alt="收容所地圖"
+                        />
+                    </div>
+                    <h3>收容所地圖</h3>
+                    <p>查看附近的收容所和動物醫院</p>
+                </a>
+
+                <a href="{{ url_for('report_stray') }}" class="feature-card">
+                    <div class="icon-circle">
+                        <img
+                            src="{{ url_for('static', filename='img/camera_icon.png') }}"
+                            alt="回報浪浪"
+                        />
+                    </div>
+                    <h3>回報浪浪</h3>
+                    <p>拍照回報流浪動物，幫助牠們找到家</p>
+                </a>
+
+                <a href="{{ url_for('match') }}" class="feature-card">
+                    <div class="icon-circle">
+                        <img
+                            src="{{ url_for('static', filename='img/brain_icon.png') }}"
+                            alt="浪浪探探"
+                        />
+                    </div>
+                    <h3>浪浪探探</h3>
+                    <p>透過測驗找到最適合您的寵物</p>
+                </a>
+            </div>
+        </section>
+        <!-- 備註: 平台特色全部(end)-->
+
+  <section class="cta-section">
+    <h2>準備好迎接新家人了嗎？</h2>
+    <p>每一次認養都是生命的重新開始，讓愛延續下去</p>
+    <a href="/search" class="cta-button">立即開始認養之旅</a>
+  </section>
+        <div class="floating-helper">
+    <div class="content">
+      <div class="speech-bubble">收養我吧！</div>
+      <img src="{{ url_for('static', filename='img/cat2.png') }}" alt="可愛角色" />
+    </div>
+    </div>
+
+
+  </div>
+  <script src="{{ url_for('static', filename='js/detail-popup.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/match.js') }}"></script>
+  <script>
+            document.addEventListener("DOMContentLoaded", () => {
+                const currentPath = window.location.pathname;
+                const navItems = document.querySelectorAll(
+                    ".nav-center .nav-item"
+                );
+
+                navItems.forEach((item) => {
+                    if (item.getAttribute("href") === currentPath) {
+                        item.classList.add("active");
+                    }
+                });
+            });
+        </script>
+
+
+</body>
+</html>
